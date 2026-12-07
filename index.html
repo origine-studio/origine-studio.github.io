@@ -95,6 +95,15 @@
   .demo .info p{color:var(--gris);font-size:.92rem}
   .tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--terre);margin-bottom:4px}
 
+  .real{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:var(--creme);border:1px solid var(--bord);border-radius:var(--rayon);padding:26px}
+  .real-img{display:block;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);transition:transform .2s}
+  .real-img:hover{transform:translateY(-3px)}
+  .real-img img{display:block;width:100%;height:auto}
+  .real-txt h3{font-size:1.5rem;margin:6px 0 10px}
+  .real-txt p{color:var(--gris);margin-bottom:14px}
+  .puces{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .puces li{background:var(--vert-clair);color:var(--vert);font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px}
+  @media(max-width:820px){.real{grid-template-columns:1fr}}
   details{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:18px 22px;margin-bottom:12px}
   summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
   summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--terre)}
@@ -127,7 +136,7 @@
     <ul>
       <li><a href="#offre">L'offre</a></li>
       <li><a href="#methode">Comment ça marche</a></li>
-      <li><a href="#exemples">Exemples</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
     <a href="#contact" class="btn">Me contacter</a>
@@ -233,27 +242,27 @@
     </div>
   </section>
 
-  <!-- Exemples -->
-  <section id="exemples" style="background:#fff;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)">
+  <!-- Réalisations -->
+  <section id="realisations" style="background:#fff;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)">
     <div class="wrap">
       <div class="titre">
-        <h2>Exemples de maquettes</h2>
-        <p>Ces maquettes sont des démonstrations, pas des sites de clients réels. Elles montrent le style de site que je peux réaliser pour vous.</p>
+        <h2>Réalisations</h2>
+        <p>Des sites concrets, en ligne et utilisés.</p>
       </div>
-      <div class="grid3">
-        <div class="demo">
-          <div class="ecran" style="background:linear-gradient(135deg,#f2b880,#c8643b)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
-          <div class="info"><span class="tag">Démonstration</span><h3>École primaire</h3><p>Inscriptions, cantine, calendrier et vie de l'école.</p></div>
+      <article class="real">
+        <a href="https://strollad.loxys.fr/" target="_blank" rel="noopener" class="real-img">
+          <img src="realisation-strollad.jpg" alt="Page d'accueil du site du groupe Strollad" loading="lazy" width="1200" height="577">
+        </a>
+        <div class="real-txt">
+          <span class="tag">Réalisé pendant mon stage</span>
+          <h3>Strollad – groupe de ska celtique vendéen</h3>
+          <p>Site complet du groupe, actif depuis 1998 : présentation, discographie, dates de concerts, boutique en ligne et contact. Adapté au téléphone.</p>
+          <ul class="puces">
+            <li>WordPress</li><li>Boutique WooCommerce</li><li>Responsive</li>
+          </ul>
+          <a href="https://strollad.loxys.fr/" target="_blank" rel="noopener" class="btn">Voir le site</a>
         </div>
-        <div class="demo">
-          <div class="ecran" style="background:linear-gradient(135deg,#8fc1a2,#1f4d3a)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
-          <div class="info"><span class="tag">Démonstration</span><h3>Club sportif</h3><p>Créneaux, catégories d'âge, tarifs et agenda des matchs.</p></div>
-        </div>
-        <div class="demo">
-          <div class="ecran" style="background:linear-gradient(135deg,#b9b3e6,#4a4290)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
-          <div class="info"><span class="tag">Démonstration</span><h3>Comité des fêtes</h3><p>Prochains événements, bénévolat, photos et partenaires.</p></div>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 
