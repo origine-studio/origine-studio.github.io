@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origine Studio – Sites internet pour écoles et associations en Vendée</title>
+<meta name="description" content="Origine Studio crée des sites internet simples, clairs et lisibles sur téléphone pour les écoles et les associations du bocage vendéen. Gratuit jusqu'en mai 2027.">
+<link rel="icon" type="image/svg+xml" href="logo-origine-studio.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vert:#1f4d3a; --vert-clair:#e6efe9; --creme:#faf6ef; --terre:#c8643b;
+    --encre:#1d2420; --gris:#5b6560; --bord:#e3ddd2; --rayon:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--vert)}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* En-tête */
+  header{position:sticky;top:0;z-index:10;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bord)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:1.25rem;color:var(--vert)}
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:.95rem}
+  .nav ul a{text-decoration:none;color:var(--gris)}
+  .nav ul a:hover{color:var(--vert)}
+  .btn{display:inline-block;background:var(--terre);color:#fff;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--vert);border:2px solid var(--vert)}
+  @media(max-width:820px){.nav ul{display:none}}
+
+  /* Accroche */
+  .hero{padding:80px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .badge{display:inline-block;background:var(--vert-clair);color:var(--vert);font-weight:600;font-size:.85rem;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--terre)}
+  .hero p{font-size:1.15rem;color:var(--gris);margin-bottom:30px;max-width:540px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .phone{justify-self:center;width:250px;height:500px;background:#fff;border:10px solid var(--encre);border-radius:38px;padding:16px 14px;box-shadow:0 30px 60px -25px rgba(31,77,58,.45);display:flex;flex-direction:column;gap:12px}
+  .phone .bar{height:14px;width:40%;background:var(--vert);border-radius:6px}
+  .phone .img{height:120px;border-radius:12px;background:linear-gradient(135deg,#9cc3a8,#1f4d3a)}
+  .phone .l{height:10px;border-radius:5px;background:var(--bord)}
+  .phone .l.s{width:60%}
+  .phone .cta{height:34px;border-radius:999px;background:var(--terre);width:70%;margin-top:6px}
+  .phone .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .phone .cards div{height:64px;border-radius:10px;background:var(--vert-clair)}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.phone{display:none}}
+
+  /* Sections */
+  section{padding:70px 0}
+  .titre{max-width:640px;margin-bottom:40px}
+  .titre h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:12px}
+  .titre p{color:var(--gris)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:28px}
+  .card h3{font-size:1.25rem;margin:14px 0 8px}
+  .card p{color:var(--gris);font-size:.97rem}
+  .ico{width:48px;height:48px;border-radius:14px;background:var(--vert-clair);display:grid;place-items:center}
+  .ico svg{width:26px;height:26px;stroke:var(--vert);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .bande{background:var(--vert);color:#fff}
+  .bande h2,.bande h3{color:#fff}
+  .bande .titre p{color:#cfe0d5}
+  .liste{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 30px}
+  .liste li{display:flex;gap:12px;align-items:flex-start}
+  .liste li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--terre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+  @media(max-width:820px){.liste{grid-template-columns:1fr}}
+
+  .etapes{counter-reset:e;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .etape{position:relative;padding-top:58px}
+  .etape::before{counter-increment:e;content:counter(e);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--terre);color:#fff;font-family:Fraunces,serif;font-weight:700;font-size:1.3rem;display:grid;place-items:center}
+  .etape h3{font-size:1.15rem;margin-bottom:6px}
+  .etape p{color:var(--gris);font-size:.95rem}
+  @media(max-width:820px){.etapes{grid-template-columns:1fr 1fr}}
+
+  .gratuit{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:#fff;border:2px dashed var(--terre);border-radius:var(--rayon);padding:34px}
+  .gratuit .prix{font-family:Fraunces,serif;font-size:3.2rem;font-weight:700;color:var(--terre);line-height:1}
+  .gratuit .prix small{display:block;font-family:Inter,sans-serif;font-size:.85rem;color:var(--gris);font-weight:500;margin-top:6px}
+  @media(max-width:620px){.gratuit{grid-template-columns:1fr}}
+
+  .demo{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);overflow:hidden}
+  .demo .ecran{height:170px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .demo .ecran .b{height:12px;width:35%;border-radius:6px;background:rgba(255,255,255,.85)}
+  .demo .ecran .t{height:18px;width:75%;border-radius:6px;background:#fff;margin-top:auto}
+  .demo .ecran .t2{height:10px;width:50%;border-radius:6px;background:rgba(255,255,255,.7)}
+  .demo .info{padding:20px 22px}
+  .demo .info h3{font-size:1.1rem}
+  .demo .info p{color:var(--gris);font-size:.92rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--terre);margin-bottom:4px}
+
+  details{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--terre)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--gris);margin-top:10px}
+
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  form{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:28px;display:grid;gap:16px}
+  label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--bord);border-radius:10px;background:var(--creme)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--vert);border-color:transparent}
+  button{font:inherit;cursor:pointer;border:0}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+
+  footer{background:var(--encre);color:#c9d1cc;padding:50px 0 30px;font-size:.92rem}
+  footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+  .pied{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+  .legal{border-top:1px solid #39423d;padding-top:20px;color:#8f9a94;font-size:.85rem}
+  @media(max-width:820px){.pied{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Origine Studio, accueil">
+      <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#1f4d3a"/><circle cx="256" cy="280" r="118" fill="none" stroke="#faf6ef" stroke-width="44"/><path d="M256 162c0-58 40-98 98-98 0 58-40 98-98 98z" fill="#c8643b"/><path d="M256 162c0-40-28-68-68-68 0 40 28 68 68 68z" fill="#9cc3a8"/></svg>
+      Origine Studio
+    </a>
+    <ul>
+      <li><a href="#offre">L'offre</a></li>
+      <li><a href="#methode">Comment ça marche</a></li>
+      <li><a href="#exemples">Exemples</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a href="#contact" class="btn">Me contacter</a>
+  </div>
+</header>
+
+<main>
+  <!-- Accroche -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Écoles · Associations · Bocage vendéen</span>
+        <h1>Un site clair pour votre école ou votre association, <em>sans y passer vos soirées.</em></h1>
+        <p>Je crée des sites simples, lisibles sur téléphone, où les familles et les bénévoles trouvent tout de suite l'info qu'ils cherchent.</p>
+        <div class="actions">
+          <a href="#contact" class="btn">Parlons de votre projet</a>
+          <a href="#offre" class="btn ghost">Voir ce qui est inclus</a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="bar"></div>
+        <div class="img"></div>
+        <div class="l"></div><div class="l s"></div>
+        <div class="cta"></div>
+        <div class="cards"><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pour qui -->
+  <section id="pour-qui">
+    <div class="wrap">
+      <div class="titre">
+        <h2>Pour qui ?</h2>
+        <p>Des structures qui font vivre nos communes, mais qui n'ont ni le temps ni le budget pour une agence web.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg></div>
+          <h3>Écoles</h3>
+          <p>Présentation, inscriptions, cantine, calendrier, vie de l'école. Les parents trouvent tout au même endroit.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 15.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg></div>
+          <h3>Associations</h3>
+          <p>Activités, horaires, tarifs d'adhésion, agenda des événements. De quoi attirer de nouveaux adhérents et bénévoles.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+          <h3>Structures d'accueil</h3>
+          <p>Résidences, crèches, centres de loisirs : rassurer les familles avec des infos claires et des photos du quotidien.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offre -->
+  <section id="offre" class="bande">
+    <div class="wrap">
+      <div class="titre">
+        <h2>Ce que comprend votre site</h2>
+        <p>Un site complet, pensé pour être simple à lire et simple à faire vivre.</p>
+      </div>
+      <ul class="liste">
+        <li>4 à 5 pages adaptées à votre structure</li>
+        <li>Lisible sur téléphone, tablette et ordinateur</li>
+        <li>Hébergement gratuit : aucun abonnement à payer</li>
+        <li>Un QR code à afficher à l'entrée ou sur vos flyers</li>
+        <li>Mises à jour sur simple message : vous écrivez, je modifie</li>
+        <li>Page de mentions légales au nom de votre structure</li>
+        <li>Aucun cookie publicitaire, aucun traçage des visiteurs</li>
+        <li>Référencement de base pour apparaître sur Google</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gratuit -->
+  <section>
+    <div class="wrap">
+      <div class="gratuit">
+        <div class="prix">0 €<small>jusqu'à fin mai 2027</small></div>
+        <div>
+          <h3>Pourquoi c'est gratuit ?</h3>
+          <p style="color:var(--gris);margin-top:8px">Je suis étudiant dans le numérique et je lance mon activité officiellement fin mai 2027. D'ici là, je réalise quelques sites gratuitement pour me constituer un portfolio. C'est vraiment gratuit, sans engagement et sans frais cachés. En échange, je vous demande seulement de pouvoir montrer votre site en exemple, et un petit avis si vous êtes satisfait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section id="methode">
+    <div class="wrap">
+      <div class="titre">
+        <h2>Comment ça marche</h2>
+        <p>Quatre étapes, sans jargon. Vous validez chaque étape avant que je passe à la suivante.</p>
+      </div>
+      <div class="etapes">
+        <div class="etape"><h3>On se rencontre</h3><p>30 minutes chez vous ou en visio pour comprendre vos besoins.</p></div>
+        <div class="etape"><h3>Je fais une maquette</h3><p>Vous voyez à quoi ressemblera le site avant qu'il soit en ligne.</p></div>
+        <div class="etape"><h3>Mise en ligne</h3><p>Le site est publié avec son adresse et son QR code.</p></div>
+        <div class="etape"><h3>Suivi</h3><p>Une info change ? Vous m'envoyez un message, je mets à jour.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exemples -->
+  <section id="exemples" style="background:#fff;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)">
+    <div class="wrap">
+      <div class="titre">
+        <h2>Exemples de maquettes</h2>
+        <p>Ces maquettes sont des démonstrations, pas des sites de clients réels. Elles montrent le style de site que je peux réaliser pour vous.</p>
+      </div>
+      <div class="grid3">
+        <div class="demo">
+          <div class="ecran" style="background:linear-gradient(135deg,#f2b880,#c8643b)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
+          <div class="info"><span class="tag">Démonstration</span><h3>École primaire</h3><p>Inscriptions, cantine, calendrier et vie de l'école.</p></div>
+        </div>
+        <div class="demo">
+          <div class="ecran" style="background:linear-gradient(135deg,#8fc1a2,#1f4d3a)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
+          <div class="info"><span class="tag">Démonstration</span><h3>Club sportif</h3><p>Créneaux, catégories d'âge, tarifs et agenda des matchs.</p></div>
+        </div>
+        <div class="demo">
+          <div class="ecran" style="background:linear-gradient(135deg,#b9b3e6,#4a4290)"><div class="b"></div><div class="t"></div><div class="t2"></div></div>
+          <div class="info"><span class="tag">Démonstration</span><h3>Comité des fêtes</h3><p>Prochains événements, bénévolat, photos et partenaires.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:800px">
+      <div class="titre"><h2>Questions fréquentes</h2></div>
+      <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Jusqu'à fin mai 2027, la création du site est gratuite. Si vous voulez votre propre adresse (par exemple votre-ecole.fr), elle coûte environ 10 à 15 € par an, prise directement à votre nom. Ce n'est pas obligatoire.</p></details>
+      <details><summary>Qui met le site à jour ?</summary><p>Moi. Vous m'envoyez un message avec ce qui change (une date, un menu, une photo) et je fais la modification.</p></details>
+      <details><summary>Et les photos d'enfants ou de résidents ?</summary><p>Aucune photo de personne n'est publiée sans autorisation écrite. Pour une école, on utilise les autorisations de droit à l'image déjà signées par les parents. Sinon, on choisit des photos sans visage reconnaissable : bâtiment, dessins, mains, décor.</p></details>
+      <details><summary>Que se passe-t-il après mai 2027 ?</summary><p>Votre site reste en ligne et reste à vous. Je proposerai ensuite un suivi payant pour les mises à jour, sans aucune obligation de le prendre.</p></details>
+      <details><summary>Combien de temps pour avoir le site ?</summary><p>En général 2 à 4 semaines après notre rencontre, selon le temps qu'il faut pour réunir les textes et les photos.</p></details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background:var(--vert-clair)">
+    <div class="wrap contact">
+      <div class="titre" style="margin:0">
+        <h2>Parlons de votre projet</h2>
+        <p>Dites-moi en quelques mots qui vous êtes et ce dont vous avez besoin. Je vous réponds sous 48 h.</p>
+        <p style="margin-top:20px"><strong>E-mail :</strong><br><a href="mailto:origine.studio.web@gmail.com">origine.studio.web@gmail.com</a></p>
+        <p style="margin-top:12px"><strong>Secteur :</strong><br>Les Épesses, Les Herbiers et alentours (Vendée)</p>
+      </div>
+      <!-- Formulaire : remplacer VOTRE_ID par l'identifiant Formspree -->
+      <form action="https://formspree.io/f/VOTRE_ID" method="POST">
+        <label>Votre nom<input type="text" name="nom" required autocomplete="name"></label>
+        <label>Votre structure<input type="text" name="structure" placeholder="Ex. : École Saint-Joseph, Club de foot…" required></label>
+        <label>Type de structure
+          <select name="type">
+            <option>École</option><option>Association</option><option>Structure d'accueil</option><option>Autre</option>
+          </select>
+        </label>
+        <label>Votre e-mail<input type="email" name="email" required autocomplete="email"></label>
+        <label>Votre message<textarea name="message" rows="4" placeholder="Vous avez déjà un site ? Que voudriez-vous y trouver ?"></textarea></label>
+        <button type="submit" class="btn">Envoyer</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied">
+      <div>
+        <h3>Origine Studio</h3>
+        <p>Sites internet simples et clairs pour les écoles et les associations du bocage vendéen.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:origine.studio.web@gmail.com">origine.studio.web@gmail.com</a><br>Les Épesses (85590)</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <p><a href="#offre">L'offre</a><br><a href="#methode">Comment ça marche</a><br><a href="#faq">Questions</a></p>
+      </div>
+    </div>
+    <div class="legal" id="mentions">
+      <strong>Mentions légales.</strong>
+      Éditeur du site : Origine Studio (particulier), Les Épesses (85590) – contact : origine.studio.web@gmail.com.
+      Activité non commerciale à ce jour ; déclaration d'activité prévue en mai 2027.
+      Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+      Ce site n'utilise aucun cookie de suivi. Les données envoyées par le formulaire servent uniquement à vous répondre et ne sont jamais transmises à des tiers.
+      <br>© 2026 Origine Studio
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
